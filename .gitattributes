@@ -1,0 +1,2 @@
+# Hooks run under sh; a CRLF checkout (core.autocrlf=true) breaks them.
+.githooks/* text eol=lf
