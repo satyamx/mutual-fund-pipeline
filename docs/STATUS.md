@@ -2,6 +2,23 @@
 
 Repo-tracked mirror of the build status, so a `git push` hands off the full picture without relying on `~/.claude` memory syncing. See `CLAUDE.md` for orientation and the honesty invariant; deeper design rationale is in project memory (`resume-point.md`, `mf-architecture-decisions.md`) if that syncs to your environment.
 
+
+## 2026-12-05 — market data settled, secrets scanned, process diet
+
+From a cross-repo audit run from Hisaab Kitaab (its `docs/MARKET_DATA.md`, DECISIONS 2026-12-05); owner
+approved every item. **No new source.** Hosts actually fetched: `www.amfiindia.com`, `portal.amfiindia.com`,
+`api.mfapi.in` (+ optional Anthropic and Yahoo paths) — `docs/DATA_SOURCES.md`. Full-history gitleaks:
+0 findings over 203 commits. Added: `.githooks/pre-commit` (gitleaks), `.gitattributes` (hooks stay LF),
+`.env.example` (names only).
+
+CLAUDE.md: reviews now fire on what a diff touches (`/code-review` on scoring / ledger / label / feature /
+leakage / artifact diffs, `/security-review` on network / secrets / publish) instead of both before every
+commit; the AUC and imputation history points here instead of riding in an always-loaded file; the command
+list moved to `docs/commands.md`; the stale `~0.558` in the `model/` rule went (the current figure is 0.537);
+the restated G1/G4 lines went; status now points at this file (cloud sessions cannot see memory). Every
+honesty-invariant rule, the four unbackfillable directories and `git pull` first are unchanged.
+`nightly.yml`'s "this repo is private" comment corrected.
+
 ## 2026-11-14 — multi-horizon menu (branch `feat/multi-horizon`, NOT pushed, NOT merged)
 
 Five horizons, each fitted and scored once on its causal holdout (`docs/horizons.md`, stamps in

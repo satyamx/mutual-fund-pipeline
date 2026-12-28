@@ -1,0 +1,16 @@
+#!/bin/sh
+# Enable once per clone: git config core.hooksPath .githooks
+
+# Secret scan — every commit, before anything else (→ DATA_SOURCES / MARKET_DATA, 2026-12-05).
+# Fails open only when gitleaks is not installed (cloud containers), and says so.
+if command -v gitleaks >/dev/null 2>&1; then
+  if ! gitleaks git --pre-commit --staged --redact --no-banner --log-level warn; then
+    echo "pre-commit: gitleaks found a possible secret in the staged changes (above)." >&2
+    echo "  Unstage it. A known-public value: add its fingerprint to .gitleaksignore." >&2
+    exit 1
+  fi
+else
+  echo "pre-commit: gitleaks not installed -- secret scan SKIPPED (winget install Gitleaks.Gitleaks)" >&2
+fi
+
+exit 0

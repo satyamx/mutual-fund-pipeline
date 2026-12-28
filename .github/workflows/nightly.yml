@@ -154,9 +154,9 @@ jobs:
       # URL that does not move:
       #   https://github.com/<owner>/<repo>/releases/download/latest-artifact/mf_artifact_latest.json.gz
       #
-      # STABLE IS NOT THE SAME AS PUBLIC, and this repo is private: that link 404s for an
-      # anonymous client and only becomes fetchable if the repo goes public (or the asset
-      # is mirrored somewhere public). Publishing here is still right — it is the
+      # STABLE IS NOT THE SAME AS PUBLIC. This repo went public on 2026-08-06 (docs/ci.md),
+      # so the link is fetchable anonymously today; while it was private it 404'd for an
+      # anonymous client. Publishing here is still right — it is the
       # canonical store, and it needs no change whichever way that call goes — but the
       # app integration is NOT unblocked by this step alone. See docs/ci.md.
       #
